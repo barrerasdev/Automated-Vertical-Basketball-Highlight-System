@@ -1,1 +1,1 @@
-# Automated-Vertical-Basketball-Highlight-System-
+# Automated-Vertical-Basketball-Highlight-System
