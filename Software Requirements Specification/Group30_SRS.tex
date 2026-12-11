@@ -1,0 +1,83 @@
+\documentclass[12pt]{article}
+
+% Packages
+\usepackage{setspace}
+\usepackage{longtable}
+\usepackage{hyperref}
+\usepackage{graphicx}
+\usepackage{titlesec}
+\usepackage{enumitem}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx} % Required for inserting images
+\setstretch{1.15}
+
+\titleformat{\section}{\normalfont\Large\bfseries}{\thesection}{1em}{}
+\titleformat{\subsection}{\normalfont\large\bfseries}{\thesubsection}{1em}{}
+
+\begin{document}
+
+\begin{titlepage}
+
+\title{SRS - Automated Vertical Basketball Highlight System}
+
+\author{Group 30: Libarerao}
+\date{18 December 2026}
+\maketitle
+
+
+\end{titlepage}
+
+
+\newpage
+
+
+\tableofcontents
+\newpage
+
+
+
+\begin{center}
+\begin{tabular}{|c|p{8cm}|c|}
+    \hline
+    \textbf{Version} & \textbf{Description} & \textbf{Date Added} \\
+    \hline
+    1.0 & Initial release of structure of project and design& 11/27/26 \\
+    \hline
+    1.1 & Implemented sharing to social media platforms & 12/01/26 \\
+    \hline
+    1.2 & Fixed user issue regarding large file uploads & 12/04/26 \\
+    \hline
+\end{tabular}
+\end{center}
+
+\section{Introduction}
+\subsection{Purpose of the document}
+
+This document describes the software requirements for how the Automated Vertical Basketball Highlight system works. This details how the video is cropped vertical, tracking the ball and player, and framing the video.
+
+\subsection{Intended Audience}
+This SRS is designed for the development team, project managers, testers, and stakeholders/supervisors. 
+This Document
+\subsection{Overview of the software}
+
+This software processes pre-recorded videos and generates vertical videos that is meant for mobile viewing. It should automatically detect the objects like players and balls and track them.
+
+\section{External Interface Requirements}
+\subsection{User Interface}
+The system is a simple user interface for users to steam the cropped videos
+\subsection{Software Interfaces}
+This software will integrate with exisiting liberaris like YOLOv8 for object detection or Steamlit. It will also interact with the local GPU enviorment for processesing.
+\section{Legal and Ethical Considerations}
+\subsection{Data storage and privacy considerations (e.g., user data)}
+Users has rights to all videos they upload. The system does not provide copyrighted footage. All videos are processed locally and no files are stored after processing
+\subsection{Any legal or ethical issues that may arise (e.g., user consent, data protection)}
+Users should understand how their data is handled. The system is only to process data and not to track or survey users without consent. There may be inaccuracy in the detection system but it is a low.
+\section{Glossary} 
+\begin{tabular}{|c|p{8cm}}
+\hline
+SRS & ● Software Requirements Specification \\ 
+
+YOLO & “You Only Look Once,” a real-time object detection model
+\end{tabular}
+\end{document}
