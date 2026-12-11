@@ -1,0 +1,99 @@
+\documentclass[12pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+
+\begin{document}
+\begin{titlepage}
+    \centering
+    {\Huge \textbf{Automated Vertical Basketball Highlight System}\par}
+    \vspace{1cm}
+    {\Large Snapshot Objectives\par}
+    \vfill
+    {\large Group 30: Libarerao\par}
+    \vspace{1cm}
+    {\large 12/11/26\par}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+\section{Introduction}
+The purpose of this document is to describe the objectives of the four project snapshots for the Automated Vertical Basketball Highlight System. The proposed system processes prerecorded basketball footage, detects players and the basketball, and generates vertical highlights suitable for mobile viewing and social media. This is a sample project for a software engineering tools course. The objectives describe planned functionality and documentation rather than a completed software implementation.
+
+\section{Snapshot 1 -- Initial Project Design}
+\textbf{Version:} 1.0 \hfill \textbf{Date:} 11/27/26
+
+\subsection{Objectives}
+\begin{itemize}
+    \item Define the purpose, scope, and intended users of the system.
+    \item Establish the initial Software Requirements Specification (SRS) and Software Design Document (SDD).
+    \item Outline the user interface and workflow for uploading, processing, previewing, and downloading basketball highlights.
+    \item Identify the requirements for player and ball detection, tracking, and conversion to a 9:16 video format.
+    \item Establish the project repository and organize project objectives in Jira.
+\end{itemize}
+\subsection{Expected Deliverables}
+Initial SDD and SRS, project structure, and initial project management tasks.
+
+\section{Snapshot 2 -- Social Media Sharing}
+\textbf{Version:} 1.1 \hfill \textbf{Date:} 12/01/26
+
+\subsection{Objectives}
+\begin{itemize}
+    \item Define the proposed functionality for sharing generated highlights to social media platforms.
+    \item Ensure the planned video output uses a vertical 9:16 format suitable for mobile viewing.
+    \item Update the SDD and SRS to reflect the sharing feature.
+    \item Create initial TestRail test cases for video uploads, object detection, video cropping, previewing, downloading, and sharing.
+    \item Prepare the initial functional test run and associated TestRail report.
+\end{itemize}
+\subsection{Expected Deliverables}
+Revised SDD and SRS, updated Jira tasks, and the initial TestRail report.
+
+\section{Snapshot 3 -- Large File Upload Improvements}
+\textbf{Version:} 1.2 \hfill \textbf{Date:} 12/04/26
+
+\subsection{Objectives}
+\begin{itemize}
+    \item Address the proposed issue regarding large video file uploads.
+    \item Define expected behavior for successful uploads, unsupported files, and upload failures.
+    \item Document expected error messages and recovery behavior for unsuccessful uploads.
+    \item Update the SDD and SRS to reflect the planned upload improvements.
+    \item Add TestRail test cases covering large files and upload error handling, and prepare a second test run and report.
+\end{itemize}
+\subsection{Expected Deliverables}
+Revised SDD and SRS, additional upload-related test cases, and the second TestRail report.
+
+\section{Snapshot 4 -- Final Testing and Documentation}
+\textbf{Proposed Version:} 1.3 \hfill \textbf{Date:} TBD
+
+\subsection{Objectives}
+\begin{itemize}
+    \item Review the SDD and SRS for consistency with the final proposed system requirements, including data handling and processing architecture.
+    \item Prepare regression test cases covering the complete workflow from video upload to highlight download and sharing.
+    \item Review expected mobile compatibility, video quality, and user data privacy.
+    \item Prepare the regression testing report and final test summary in TestRail.
+    \item Finalize the README/user manual, design specification, workflow diagram, and project documentation.
+    \item Review the GitHub repository and Jira project before final submission.
+\end{itemize}
+\subsection{Expected Deliverables}
+Final project documentation, regression testing report, final test summary, and organized repository.
+
+\section{TestRail Report Plan}
+The following four reports are planned for the sample project. Test cases describe expected system behavior. Actual execution results must not be claimed without a working implementation; any classroom simulation should be clearly identified as such.
+
+\begin{center}
+\begin{tabular}{|c|c|p{8cm}|}
+    \hline
+    \textbf{Report} & \textbf{Snapshot} & \textbf{Description} \\
+    \hline
+    1 & 2 & Initial functional testing \\
+    \hline
+    2 & 3 & Large file upload and error handling \\
+    \hline
+    3 & 4 & Regression testing of the complete workflow \\
+    \hline
+    4 & 4 & Final test summary \\
+    \hline
+\end{tabular}
+\end{center}
+
+\end{document}
