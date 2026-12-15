@@ -1,0 +1,177 @@
+\documentclass[12pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+
+\begin{document}
+\begin{titlepage}
+    \centering
+
+    {\Huge \textbf{Automated Vertical Basketball Highlight System}\par}
+
+    \vspace{1cm}
+
+    {\Large Software Design Document (SDD)}
+
+    \vspace{16cm}
+
+    {\large Group 30}
+
+    \vspace{1cm}
+
+    {\large 12/04/26}
+    
+\end{titlepage}
+
+\newpage
+
+\tableofcontents
+
+\addcontentsline{toc}{section}{Table of Contents}
+
+\newpage
+
+\section*{Version Description}
+\addcontentsline{toc}{section}{Version Description}
+
+\begin{center}
+\begin{tabular}{|c|p{8cm}|c|}
+    \hline
+    \textbf{Version} & \textbf{Description} & \textbf{Date Added} \\
+    \hline
+    1.0 & Initial release of structure of project and design& 11/27/26 \\
+    \hline
+    1.1 & Implemented sharing to social media platforms & 12/01/26 \\
+    \hline
+    1.2 & Fixed user issue regarding large file uploads & 12/04/26 \\
+    \hline
+\end{tabular}
+\end{center}
+
+
+\section{Introduction}
+
+\subsection{Purpose of the Document}
+The purpose of this document is to describe the design,
+architecture, and components of the Automated Vertical
+Basketball Highlight System.
+
+\subsection{Intended Audience}
+This document is intended for software developers,
+basketball players, coaches, and content creators.
+
+\subsection{Overview of the System}
+The system automatically processes basketball footage
+and identifies important moments, such as shots, dunks,
+and blocks. These moments are converted into vertical
+video clips suitable for social media platforms.
+
+
+\section{System Architecture}
+
+\subsection{Workflow of the System}
+
+The system follows the workflow described below:
+
+\begin{enumerate}
+    \item The user uploads basketball footage.
+    \item The server receives and processes the video.
+    \item AI identifies highlights.
+    \item The system converts highlights into a 9:16 format.
+    \item The generated highlights are saved.
+    \item The user previews and downloads the highlights.
+\end{enumerate}
+
+\subsection{System Components}
+
+\begin{itemize}
+    \item \textbf{Client-side:} Provides the user interface
+    for uploading, previewing, and downloading videos.
+
+    \item \textbf{Server-side:} Handles user requests,
+    video processing, and communication with the database.
+
+    \item \textbf{AI Component:} Analyzes basketball footage
+    and identifies important moments.
+
+    \item \textbf{Database:} Stores user information,
+    video information, and highlight records.
+
+    \item \textbf{API:} Allows communication between
+    different software components.
+\end{itemize}
+
+
+\section{User Interface}
+\subsection{How to Use the System}
+
+The GUI allows users to
+interact with the system through a simple dashboard.
+
+\begin{enumerate}
+    \item Open the application.
+    \item Select the upload video button.
+    \item Choose a basketball game film.
+    \item Select the generate highlights button.
+    \item Preview the generated highlights.
+    \item Download the desired video clips.
+\end{enumerate}
+
+\subsection{Database Design and Explanation}
+
+The database contains three main tables:
+Users, Videos, and Highlights.
+
+\begin{center}
+\begin{tabular}{|l|l|p{6cm}|}
+    \hline
+    \textbf{Table} & \textbf{Field} & \textbf{Description} \\
+    \hline
+    Users & user\_id & Unique user identifier \\
+    \hline
+    Users & username & Name of the user \\
+    \hline
+    Videos & video\_id & Unique video identifier \\
+    \hline
+    Videos & user\_id & Identifies the video owner \\
+    \hline
+    Videos & file\_path & Location of uploaded video \\
+    \hline
+    Highlights & highlight\_id & Unique highlight identifier \\
+    \hline
+    Highlights & file\_path & Location of generated highlight \\
+    \hline
+\end{tabular}
+\end{center}
+
+Each user can upload multiple videos, and each video
+can contain multiple highlights. The database maintains
+these relationships using unique identifiers.
+
+% Glossary
+\section{Glossary}
+
+\begin{center}
+\begin{tabular}{|c|l|}
+    \hline
+    \textbf{Acronym} & \textbf{Definition} \\
+    \hline
+    UI & User Interface \\
+    \hline
+    GUI & Graphical User Interface \\
+    \hline
+    API & Application Programming Interface \\
+    \hline
+    AI & Artificial Intelligence \\
+    \hline
+    DB & Database \\
+    \hline
+\end{tabular}
+\end{center}
+
+
+\section{References}
+
+LaTeX Documentation - The LaTeX Project \\
+https://www.latex-project.org/help/documentation/
+
+\end{document}
