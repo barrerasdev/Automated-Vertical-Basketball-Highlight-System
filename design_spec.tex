@@ -1,0 +1,338 @@
+\documentclass[12pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{longtable}
+\usepackage[hidelinks]{hyperref}
+
+\title{Automated Vertical Basketball Highlight System
+\\Design Specification}
+\author{Forecast Manager Development Team}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+\tableofcontents
+\newpage
+
+\section{Introduction}
+
+The system automatically processes basketball footage and detects the players
+and the ball. The footage is converted into a vertical video that follows the
+action and is suitable for social media platforms.
+
+The purpose of this design specification is to describe the structure, pages,
+tools, dependencies, and technologies used within the Automated Vertical
+Basketball Highlight System.
+
+The current design processes prerecorded videos. Automatically identifying
+specific events, such as shots, dunks, and blocks, would require an additional
+feature and is outside the current design.
+
+\section{System Architecture}
+
+The application uses one main screen with multiple result tabs. The user opens
+the Streamlit interface in a web browser, uploads a video, and starts the
+processing. The application runs player detection, ball detection, and smart
+cropping in sequence. The result tabs are displayed after processing finishes.
+
+Video files are stored temporarily on the computer running the application.
+Detection results and session information are kept in memory. The application
+does not require a database or an external video processing service.
+
+\subsection{Main Screen}
+
+\subsubsection{Purpose}
+Lets the user select footage of basketball games for editing.
+
+\subsubsection{File uploader}
+Lets the user choose a video with a file type of MP4, AVI, or MOV.
+
+\subsubsection{Automate Video Clip button}
+Starts player detection, ball detection, tracking, and automatic cropping.
+The selected video must finish uploading before processing starts.
+
+\subsubsection{Upload handling}
+Saves the video to a temporary local file. The previous results and associated
+temporary files are cleared when a new video replaces the previous upload.
+
+\subsubsection{Validation and feedback}
+Gives feedback to the user if the wrong file format is used, the video cannot
+be read, or an error occurs during processing. The interface should also show
+when processing is running and when the results are ready.
+
+\subsubsection{Navigation}
+Displays result tabs when processing is finished and the results are available.
+The user can move between the tabs without uploading the video again.
+
+\subsection{Navigation Tabs}
+
+The result tabs are Player Detection, Ball Detection, Smart Crop, and Final
+Product. Each tab lets the user review a different part of the processed video.
+Tabs are created for the results that are available. The Final Product tab
+requires both player detection and smart crop results.
+
+\subsection{Player Detection Tab}
+
+\subsubsection{Purpose}
+Lets the user review the players detected in the original video.
+
+\subsubsection{Video display}
+Shows the horizontal video with green boxes around detected players. Tracking
+IDs help show the same player across consecutive frames.
+
+\subsubsection{Controls}
+The Render \& Play button prepares the video for playback. The user can play,
+pause, move through the video, and turn player overlays on or off.
+
+\subsubsection{Processing}
+YOLO detects players in each frame. ByteTrack connects detections across frames
+and assigns tracking IDs. These IDs track objects during the video and do not
+identify players by their real names.
+
+\subsection{Ball Detection Tab}
+
+\subsubsection{Purpose}
+Lets the user review where the basketball is detected and how its movement is
+tracked.
+
+\subsubsection{Video display}
+Shows the horizontal video with a yellow box around the detected ball. A red
+marker shows the smoothed ball position.
+
+\subsubsection{Controls}
+The user can render and play the video, pause playback, move through frames,
+and turn the ball overlays on or off.
+
+\subsubsection{Processing}
+YOLO detects the ball. The system filters unlikely detections, fills gaps
+between detected positions, and smooths the ball movement. Detection can be
+less accurate when the ball is blocked or moving quickly.
+
+\subsection{Smart Crop Tab}
+
+\subsubsection{Purpose}
+Lets the user review the video after it is converted into a vertical format.
+
+\subsubsection{Video display}
+Shows a 9:16 vertical video. The documented output size is 540 by 960 pixels.
+Optional overlays show the ball detection and a predicted position marker.
+
+\subsubsection{Crop behavior}
+The crop follows the smoothed ball position. The crop window stays inside the
+original video frame. Smoothing reduces sudden movement in the output video.
+
+\subsubsection{Controls}
+The user can render and play the vertical video, move through it, and turn
+the available overlays on or off.
+
+\subsection{Final Product Tab}
+
+\subsubsection{Purpose}
+Lets the user review and download the final vertical video.
+
+\subsubsection{Video display}
+Combines the vertical crop with optional player and ball overlays. Player
+coordinates are adjusted so the boxes line up with the cropped video.
+
+\subsubsection{Controls}
+The user can render and play the video, pause playback, move through frames,
+and turn each overlay on or off.
+
+\subsubsection{Download}
+Provides the final processed video as an H.264 MP4 file. The downloaded file
+is saved to the location selected by the user or their browser.
+
+The design must confirm whether downloads include detection overlays.
+Overlays drawn in the browser are not automatically included in the MP4 file.
+
+\section{Shared Interface Tools}
+
+\subsection{Render and Play}
+Converts the processed frames into a playable video when needed. If a rendered
+video already exists for the current result, the application reuses it.
+
+\subsection{Playback Controls}
+Let the user play, pause, and seek through a rendered video. The playback
+server supports requests for parts of the video so the user can move to
+different positions.
+
+\subsection{Frame Scrubber}
+Lets the user move to a frame to inspect detections and crop positions more
+closely.
+
+\subsection{Overlay Toggles}
+Let the user show or hide the available player boxes, ball boxes, and position
+markers. These controls change the display without running detection again.
+
+\subsection{Status and Error Messages}
+Should tell the user when a video is uploading, processing, rendering, or
+ready to view. If a step fails, the message should explain the problem and
+let the user retry or upload another video.
+
+\section{Application Parts}
+
+\subsection{Main Application}
+The main Streamlit script builds the interface, handles user actions, and
+calls the processing modules. It also decides which result tabs to display.
+
+\subsection{Upload and Session Manager}
+Receives the uploaded video and stores its temporary path. It keeps the
+results available across user interactions through Streamlit session state.
+A browser refresh can reset the session.
+
+\subsection{Player Detection Module}
+Reads the uploaded video and produces player boxes and tracking IDs for each
+frame. These results are used in the Player Detection and Final Product tabs.
+
+\subsection{Ball Detection Module}
+Reads the uploaded video and produces ball boxes and a smoothed ball trajectory.
+It handles detection gaps and filters positions that are unlikely to be correct.
+
+\subsection{Reframing Module}
+Uses the ball trajectory to calculate the vertical crop position. It crops
+and resizes the frames and adjusts ball coordinates to match the new video.
+
+\subsection{HTML Player Builder}
+Builds the embedded video players using HTML and JavaScript. It receives the
+video URL and detection data, then draws overlays on a canvas in time with
+playback.
+
+\subsection{Video Encoding and Playback Module}
+Uses OpenCV to encode processed frames as H.264 MP4 files. A local HTTP server
+provides these files to the browser for playback.
+
+\subsection{Temporary File Manager}
+Manages uploaded videos and generated output files. It removes replaced files
+and should clean up remaining temporary files when they are no longer needed.
+Session cleanup and process-exit cleanup must be checked during testing.
+
+\section{Data Storage and Access}
+
+\subsection{Local File Storage}
+Uploaded videos and generated MP4 files are stored temporarily on the computer
+running the application. A saved video library is not part of the current design.
+
+\subsection{Memory Storage}
+Video frames, detection boxes, tracking IDs, crop positions, and file paths
+are kept in memory during the session. Longer videos require more memory
+because the application keeps frames from multiple processing stages.
+
+\subsection{Access to Data}
+The application and its processing modules can access the uploaded video and
+generated results. The browser receives the videos and detection information
+needed for playback. Access to local files also depends on the permissions of
+the computer running the application.
+
+Login accounts and user roles are not defined in the current design. The
+application is intended for local, single-user use.
+
+\subsection{External Services}
+Video processing runs locally. Uploaded footage and detection results are not
+sent to an external processing service in the documented design. Installing
+dependencies or downloading model weights may require an internet connection.
+
+\section{Tools and Dependencies}
+
+\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{|p{0.26\textwidth}|p{0.65\textwidth}|}
+\hline
+\textbf{Tool} & \textbf{Use in the project} \\ \hline
+\endfirsthead
+\hline
+\textbf{Tool} & \textbf{Use in the project} \\ \hline
+\endhead
+Python & Runs the application and video processing code. \\ \hline
+Streamlit & Builds the upload screen, controls, result tabs, and session state. \\ \hline
+Ultralytics YOLOv8 & Detects players and the basketball using pretrained model weights. \\ \hline
+PyTorch & Runs the detection model on the CPU or a compatible GPU. \\ \hline
+ByteTrack & Tracks players across consecutive video frames. \\ \hline
+OpenCV & Reads video frames, crops and resizes images, and writes output videos. \\ \hline
+NumPy & Stores frame arrays and fills gaps in detected positions. \\ \hline
+SciPy & Smooths ball movement and crop positions. \\ \hline
+HTML, JavaScript, and Canvas & Build browser video players and draw detection overlays. \\ \hline
+H.264 encoding support & Allows the video encoder to create browser-compatible MP4 files. The OpenCV build must support the required codec. \\ \hline
+Git and GitHub & Store source code and support team collaboration. \\ \hline
+Docker and Docker Compose & Proposed tools for packaging the application and managing its startup settings. \\ \hline
+\end{longtable}
+
+\section{Docker Deployment}
+
+\subsection{Purpose}
+Docker can package the application and its dependencies so team members can
+run the same setup. This is a proposed deployment option for the project.
+
+\subsection{Application Container}
+The initial setup uses one container for the Streamlit interface and the
+processing modules. Separate services can be added later if the project needs
+multiple users or background processing.
+
+\subsection{Docker Compose}
+The Compose file defines the application image, startup command, ports, and
+any mounted folders. Optional GPU settings can be added when the host computer
+has compatible hardware and drivers.
+
+\subsection{Browser Connection}
+Streamlit listens on port 8501 inside the container. For local use, Docker
+publishes that port on the host's loopback address so the user can open
+\url{http://localhost:8501}. Streamlit must listen on
+\texttt{0.0.0.0} inside the container to accept the forwarded connection.
+
+\subsection{Video Playback Connection}
+The current playback server uses localhost and a dynamically selected port.
+For Docker deployment, it must use a reachable, fixed published port or serve
+videos through the application's published endpoint. A separate playback
+server must also listen on \texttt{0.0.0.0} inside the container and provide
+a URL that the user's browser can reach.
+
+\subsection{Storage}
+Temporary videos can stay inside the container. A dedicated mounted folder
+can be used if output files should remain after the container is removed.
+Stopping a container does not automatically delete its files, so application
+cleanup is still needed.
+
+\section{User Flow}
+
+\begin{enumerate}
+    \item The user opens the application in a web browser.
+    \item The user uploads an MP4, AVI, or MOV video.
+    \item The application checks and stores the uploaded video.
+    \item The user selects Automate Video Clip.
+    \item The application runs detection, tracking, and smart cropping.
+    \item The result tabs become available.
+    \item The user renders and reviews the results using playback controls and overlays.
+    \item The user downloads the final vertical video.
+    \item The user can upload another video to start a new processing cycle.
+\end{enumerate}
+
+\section{Testing and Design Limits}
+
+\subsection{Interface Testing}
+Check that the uploader accepts supported formats and gives feedback for
+invalid files. Check that the buttons, tabs, frame scrubber, overlay toggles,
+and download control work as described.
+
+\subsection{Processing Testing}
+Use footage with fast movement, blocked players, and missed ball detections.
+Check that tracking works where possible, the crop stays within the frame,
+and the vertical output follows the action smoothly.
+
+\subsection{Playback and Output Testing}
+Check that generated videos play and seek correctly in the browser. Confirm
+that overlays line up with the video and that downloaded files play outside
+the application. Check that the output is 540 by 960 pixels.
+
+\subsection{Storage and Deployment Testing}
+Check that new uploads clear previous results and that temporary files are
+removed as intended. If Docker is used, test uploading, processing, playback,
+and downloading through the container's published ports.
+
+\subsection{Current Limits}
+Processing is offline and runs in sequence. Large videos can take several
+minutes and use significant memory. Detection quality depends on the footage
+and model accuracy. The team must define maximum upload size, supported video
+duration, memory limits, and processing-time targets before final release.
+
+\end{document}
