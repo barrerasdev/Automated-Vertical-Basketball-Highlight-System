@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Automated Vertical Basketball Highlight System — Documents</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font: 16px/1.5 system-ui, sans-serif;
+      color: #172033;
+      background: #f4f6fa;
+    }
+    body { margin: 0; }
+    header, main { max-width: 1100px; margin: auto; padding: 1.5rem; }
+    header { padding-bottom: .5rem; }
+    h1 { margin: 0; font-size: clamp(1.5rem, 4vw, 2.2rem); }
+    .documents { display: flex; flex-wrap: wrap; gap: .75rem; margin: 1.25rem 0; }
+    .documents a {
+      display: inline-block;
+      padding: .65rem .9rem;
+      border: 1px solid #c8d1e0;
+      border-radius: .5rem;
+      color: #174ea6;
+      background: white;
+      text-decoration: none;
+    }
+    .documents a:hover, .documents a:focus { background: #eaf1ff; }
+    .viewer { overflow: hidden; border: 1px solid #c8d1e0; border-radius: .5rem; background: white; }
+    .viewer h2 { margin: 0; padding: .75rem 1rem; font-size: 1rem; }
+    iframe { display: block; width: 100%; height: min(78vh, 900px); border: 0; }
+    footer { padding: 1rem 0; color: #526078; font-size: .9rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Automated Vertical Basketball Highlight System</h1>
+    <p>Project documents, rendered from the repository’s TeX sources.</p>
+    <nav class="documents" aria-label="Project documents">
+      <a href="Snapshot-Objectives.pdf" data-title="Snapshot Objectives">Snapshot Objectives · PDF</a>
+      <a href="Software-Design-Document.pdf" data-title="Software Design Document">Software Design Document · PDF</a>
+      <a href="Software-Requirements-Specification.pdf" data-title="Software Requirements Specification">Software Requirements Specification · PDF</a>
+    </nav>
+  </header>
+  <main>
+    <section class="viewer" aria-label="PDF preview">
+      <h2 id="document-title">Snapshot Objectives</h2>
+      <iframe id="document-viewer" title="Snapshot Objectives PDF" src="Snapshot-Objectives.pdf"></iframe>
+    </section>
+    <footer>Use the document links to switch the preview or open/download a PDF directly.</footer>
+  </main>
+  <script>
+    const viewer = document.getElementById("document-viewer");
+    const title = document.getElementById("document-title");
+    document.querySelectorAll(".documents a").forEach((link) => {
+      link.addEventListener("click", (event) => {
+        event.preventDefault();
+        viewer.src = link.href;
+        viewer.title = `${link.dataset.title} PDF`;
+        title.textContent = link.dataset.title;
+      });
+    });
+  </script>
+</body>
+</html>
